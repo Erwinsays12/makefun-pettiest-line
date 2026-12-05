@@ -19,10 +19,16 @@ const LINE =
 
 const MAX_CHARS = 140;
 
+if (LINE.trim().length === 0) {
+  throw new Error("entry line must not be only white space");
+}
+if (LINE.includes("\n") || LINE.includes("\r")) {
+  throw new Error("entry line must be a single line");
+}
 const length = [...LINE].length;
-if (length === 0 || length > MAX_CHARS) {
+if (length > MAX_CHARS) {
   throw new Error(
-    `entry line must be 1 to 140 characters, got ${length}`,
+    `entry line must be at most 140 characters, got ${length}`,
   );
 }
 
